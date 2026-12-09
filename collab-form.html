@@ -511,6 +511,10 @@
 </footer>
 
 <script>
+// --- TELEGRAM CONFIGURATION ---
+const BOT_TOKEN = '9241587801:AAEH_bcA_0pKUnEqztnL-p8dE5SDo82iX7I';
+const CHAT_ID = '9178447928';
+
 // Location selection handling
 document.querySelectorAll('input[name="location"]').forEach(radio => {
   radio.addEventListener('change', function() {
@@ -600,10 +604,6 @@ async function submitApplication() {
 
 // Send data to Telegram
 async function sendToTelegram(formData) {
-  // ⚠️ REPLACE THESE WITH YOUR ACTUAL DETAILS
-  const BOT_TOKEN = 'YOUR_BOT_TOKEN_HERE';
-  const CHAT_ID = 'YOUR_CHAT_ID_HERE';
-  
   const preferencesText = formData.preferences.length > 0 
     ? formData.preferences.join(', ') 
     : 'None selected';
@@ -633,7 +633,7 @@ Privacy: ${formData.privacy ? '✅' : '❌'}
 <i>✅ Application submitted successfully.</i>
   `;
   
-  const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+  await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -642,11 +642,6 @@ Privacy: ${formData.privacy ? '✅' : '❌'}
       parse_mode: 'HTML'
     })
   });
-  
-  const data = await response.json();
-  if (!data.ok) {
-    throw new Error(data.description || 'Telegram API error');
-  }
 }
 
 // Format phone number
