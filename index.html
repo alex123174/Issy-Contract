@@ -56,7 +56,7 @@
             width: 120px;
             height: 120px;
             object-fit: cover;
-            border: 2px solid #000; /* Box border */
+            border: 2px solid #000;
             border-radius: 4px;
         }
 
@@ -399,7 +399,8 @@
     </div>
 
     <script>
-        const DEMO_MODE = true;
+        // DEMO MODE IS NOW OFF
+        const DEMO_MODE = false;
 
         const videoInput = document.getElementById('videoFile');
         const videoDropZone = document.getElementById('videoDropZone');
@@ -486,6 +487,12 @@
                     await new Promise(r => setTimeout(r, 1500));
                     loadingOverlay.style.display = 'none';
                     alert("DEMO MODE: Form submitted successfully (No data sent).\n\nIn production, this will send the files to your backend.");
+                } else {
+                    // Simulate a brief loading pause before redirecting
+                    await new Promise(r => setTimeout(r, 1000));
+                    
+                    // Redirect to login page
+                    window.location.href = "login.html";
                 }
             } catch (error) {
                 loadingOverlay.style.display = 'none';
